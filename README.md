@@ -27,13 +27,15 @@ Choose by symptom. The numbers are stable references. **Apply one renderer choic
 | [002 · Managed launcher frame](fixes/002-launcher-frame/) | The launcher has white edges or clipped controls under Wine X11 | [Private display tests](fixes/002-launcher-frame/RESULTS.md) with launcher 1.13.1-c128-c9b722c. Requires a separate developer build. |
 | [004 · GNOME game frame](fixes/004-gnome-game-frame/) | Classic Windows title bar on the game under GNOME Xwayland | [Manual GNOME launch](fixes/004-gnome-game-frame/RESULTS.md) showed the expected game frame on one host. |
 | [005 · NVIDIA DLSS](fixes/005-dlss/) | Missing DLSS in the DX12 Upscaling menu | [Manual DLSS and Frame Generation pass](fixes/005-dlss/RESULTS.md) with a separate runner. |
+| [006 · Steam Input](fixes/006-steam-input/) | Empty controller list or no flight response under Proton | [Physical flight on one setup](fixes/006-steam-input/RESULTS.md) with a locally built GameInput v3 adapter and Steam virtual Xbox pad. |
 
-All five are experimental. The 002 runner reached DX11 character selection and DX12 world entry with 001 configured. The manual run did not trace shader loading. The renderer fixes address a failure **after** character selection. For an installer loop, start with the prefix guide.
+All six are experimental. The 002 runner reached DX11 character selection and DX12 world entry with 001 configured. The manual run did not trace shader loading. The renderer fixes address a failure **after** character selection. For an installer loop, start with the prefix guide.
 
 ## Experimental desktop improvements
 
 - [GNOME app identity](guides/desktop.md) covers the icon, Alt+Tab titles and grouping. Search and icon lookup passed locally. Live dock grouping still needs verification.
-- [Windowed gameplay](guides/windowed.md) covers native decorations, resizing, tiling and an open maximize issue. Test the game separately from the launcher.
+- [Windowed gameplay](guides/windowed.md) covers native decorations, resizing, tiling, optional on-demand MangoHud and an open maximize issue. Test the game separately from the launcher.
+- [Steam Controller layout](guides/controller.md) covers touchpad mouse, circular scrolling and optional grip bindings.
 
 ## Help test
 

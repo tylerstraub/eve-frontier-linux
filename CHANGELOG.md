@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Document an optional [hidden-by-default MangoHud profile](guides/windowed.md#optional-on-demand-mangohud) for the Frontier shortcut.
+- Add [006](fixes/006-steam-input/), an experimental GameInput v3 adapter for one Steam virtual pad, and an optional [Steam Controller layout](guides/controller.md). One player verified flight. Build locally with the pinned SDK header.
 - Add [005](fixes/005-dlss/), an opt-in Proton runner builder for missing DLSS options. A player reported both features working on one system. Supply the NVIDIA release files locally. No libraries are included.
 - Add [004](fixes/004-gnome-game-frame/), an experimental opt-in Wine change for GNOME game decorations. The isolated probe passed and a player verified the expected frame on GNOME.
 - Organize the guide around [Steam setup](guides/install.md), [prefix continuity](guides/prefix.md), [GNOME integration](guides/desktop.md) and [windowed play](guides/windowed.md).

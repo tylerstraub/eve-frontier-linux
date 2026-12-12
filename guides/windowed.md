@@ -23,3 +23,28 @@ The [002 runner follow-up](../fixes/002-launcher-frame/RESULTS.md) used DX11, St
 | Openbox maximize and restore | The window extended offscreen and lost its maximize flags. Explicitly returning it to 1024×753 restored centered content. |
 
 These were separate tests. The standalone frame preview bypassed Wine’s Mutter-specific decoration check. A manual launch with 002 showed a classic Windows frame. The player reported the expected appearance after enabling 004 on the same host. Physical dragging, GNOME snapping, session persistence and in-world behavior remain open. If you reproduce a problem, [report the steps](https://github.com/tylerstraub/eve-frontier-linux/issues/new?template=test-result.yml) and whether the stock runner behaves the same. No global compositor changes are needed for these checks.
+
+## Optional on-demand MangoHud
+
+With MangoHud installed, save your working Steam launch options first. Put the following in a new per-game configuration file outside the game and prefix. Keep any existing global configuration unchanged.
+
+```ini
+# Exclude the launcher. The game runs as exefile.exe.
+blacklist=EVE Frontier.exe
+no_display
+position=middle-right
+font_size=24
+gpu_stats=0
+cpu_stats=0
+throttling_status=0
+fps
+frametime
+frame_timing
+toggle_hud=Shift_R+F10
+toggle_preset=Shift_R+F8
+permit_upload=0
+```
+
+Add `MANGOHUD=1 MANGOHUD_CONFIGFILE="/absolute/path/to/frontier.conf"` before the existing `%command%` on the Frontier shortcut, substituting the actual file path. Keep the other assignments and use only one `%command%`. Right Shift + F10 shows or hides the overlay. Right Shift + F11 moves it. Presets use Right Shift + F8 to avoid a conflict. This profile adds no frame limiter.
+
+On 2026-12-12 the hidden start and two visibility toggles passed in an isolated Vulkan sample with synthetic input. Check your game separately. Restore the saved launch options to disable the overlay completely.

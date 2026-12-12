@@ -1,0 +1,47 @@
+name: Test result
+description: Report a pass, refusal, regression or partial result on your setup.
+title: "[Test] "
+body:
+  - type: markdown
+    attributes:
+      value: "Please keep raw logs, paths, account details, screenshots, game files and shaders private. No need to reproduce a crash."
+  - type: input
+    id: fix
+    attributes:
+      label: Fix ID and repository tag or commit
+      placeholder: "001, v0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: Client build, runner version and VKD3D revision if known
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Distro, GPU, driver, display type and resolution
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Outcome
+      options:
+        - Builder refused this configuration
+        - Build error
+        - Built only
+        - Launch or world entry failed
+        - World entry passed
+        - Longer play passed
+        - Regression after entry
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What happened before and after
+      description: Include elapsed time, last stage reached, renderer verification, new Xid numbers or unknown, and rollback result. Summarize in your own words.
+    validations:
+      required: true

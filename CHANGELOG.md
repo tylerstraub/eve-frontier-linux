@@ -1,0 +1,7 @@
+# Changes
+
+## v0.1.0 · 2026-12-11
+
+- Introduce [001](fixes/001-dx12-world-entry/), an experimental local builder for DX12 world entry on Stillness 3797278 with Proton Experimental 27263902 and RTX 5090.
+- Include a DX11 fallback, evidence from one host, compatibility checks and community test templates.
+- This snapshot ships source only. Revert the entire shortcut launch line before changing client or runner.

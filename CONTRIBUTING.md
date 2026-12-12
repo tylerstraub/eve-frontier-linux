@@ -1,0 +1,21 @@
+# How to contribute
+
+Start with a [test report](https://github.com/tylerstraub/eve-frontier-linux/issues/new?template=test-result.yml) or a [new symptom](https://github.com/tylerstraub/eve-frontier-linux/issues/new?template=new-symptom.md). A failure or refusal can narrow the affected versions. Never reproduce a GPU hang just to complete a form.
+
+## One directory per fix
+
+1. Pick the next unused three-digit ID and a short description, for example `fixes/002-launcher-scaling/`. Keep the ID even after retirement. Add its link and scope to the root catalog.
+2. Give it a README with the symptom, tested versions, prerequisites, exact changes, success criteria, limitations, rollback and update triggers. Prefer per-game settings and a fresh output directory. Document every file written.
+3. Add a dated RESULTS.md with a baseline, controls, actual results and unknowns. Separate build success, launch, world entry, sustained play and independent replication. Identify virtual displays and synthetic input. A passing build alone proves no gameplay.
+4. Include source and repeatable tests. Reject incompatible inputs before writing output. Give tools an explicit target. Avoid global configuration edits, system driver changes and automatic downloads.
+5. Run `python3 -m unittest discover -s tests -v` from the repository root. Check the staged diff and the full file list. Explain the test and recovery plan in your pull request.
+
+## Evidence and maintenance
+
+Use **experimental** for bounded local results, **confirmed** after a second independent setup reproduces the documented outcome, **needs retest** when a dependency changes, and **retired** after an upstream fix or incompatible update. Record who tested only with their consent. Keep the dated history and link the replacement when retiring a fix.
+
+Use a repository version tag for each reviewed snapshot. Record affected IDs, compatibility changes and rollback changes in CHANGELOG.md. Keep previous releases available. Never silently replace a tested hash to admit a new client build.
+
+## What stays private
+
+Share only original source, documentation, synthetic test fixtures and sanitized observations. Never upload game assets, shaders, copied libraries, prefixes, launcher data, credentials, character details, raw logs or captures. Replace personal paths in examples. Check the entire commit history before making it public. Keep local game integration tests off shared runners.

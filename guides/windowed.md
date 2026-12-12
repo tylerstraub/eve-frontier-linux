@@ -1,0 +1,25 @@
+# Test the game in Windowed mode
+
+**Experimental.** Start with [a working game](install.md). The Windows launcher draws its own controls. The game window is a separate client named **EVE Frontier**. [Fix 002](../fixes/002-launcher-frame/) targets the launcher. No game-window patch is offered here.
+
+## Check the desktop behavior
+
+1. Record your desktop, display scale, resolution, renderer, runner and previous display mode. Select **Windowed** in the game's graphics settings. Choose a size smaller than the desktop so the frame fits.
+2. Look for one title bar with working controls. Drag the window and resize it from a corner. Check that the image fills the client, the interface recenters and pointer clicks still line up.
+3. Snap left and right using your desktop's tiling controls. Maximize, then restore. Compare the position and size to the original. On the tested Ubuntu desktop these actions were bound to Super+Left, Super+Right and Alt+F10.
+4. Switch away and back with Alt+Tab. Check focus, keyboard input and audio. Quit normally and check whether the game remembers its size after relaunch.
+
+If the window extends offscreen, try your desktop's window menu and Move or Resize commands. Restore the previous display mode and resolution from the game settings. If a step fails, record which window and action failed before changing another setting.
+
+## What we observed on 2026-12-11
+
+The [002 runner follow-up](../fixes/002-launcher-frame/RESULTS.md) used DX11, Stillness 3797278, a private 5120×2160 Xvfb display and synthetic XTEST input to reach character selection.
+
+| Test | Result |
+| --- | --- |
+| Standalone GNOME Mutter frame helper | Rendered a dark centered title and three buttons. The full GNOME compositor was absent. |
+| Direct resize without a window manager | The outer window grew while the scene stayed in the upper left. |
+| Openbox managing the game | The scene stayed centered at 1600×1000 and 1920×1000. |
+| Openbox maximize and restore | The window extended offscreen and lost its maximize flags. Explicitly returning it to 1024×753 restored centered content. |
+
+These were separate tests. Physical dragging, GNOME snapping, session persistence and in-world behavior remain open. If you reproduce a problem, [report the steps](https://github.com/tylerstraub/eve-frontier-linux/issues/new?template=test-result.yml) and whether the stock runner behaves the same. No global compositor changes are needed for these checks.

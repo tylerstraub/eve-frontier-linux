@@ -8,7 +8,7 @@ body:
   - type: input
     id: fix
     attributes:
-      label: Fix ID and repository tag or commit
+      label: Fix ID or guide name and repository tag or commit
       placeholder: "001, v0.1.0"
     validations:
       required: true
@@ -29,6 +29,8 @@ body:
     attributes:
       label: Outcome
       options:
+        - Setup or desktop check passed
+        - Setup or desktop check failed
         - Builder refused this configuration
         - Build error
         - Built only
@@ -42,6 +44,6 @@ body:
     id: evidence
     attributes:
       label: What happened before and after
-      description: Include elapsed time, last stage reached, renderer verification, new Xid numbers or unknown, and rollback result. Summarize in your own words.
+      description: For window issues include desktop, scale, launcher or game, and the exact action. Include elapsed time, last stage reached, renderer verification, new Xid numbers or unknown, and rollback result. Summarize in your own words.
     validations:
       required: true

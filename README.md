@@ -1,28 +1,40 @@
 # EVE Frontier on Linux
 
-Community workarounds for running the Windows client on Linux. Each fix lists the exact setup tested, what changed, how to tell if it worked, and how to undo it. This is an independent experiment with no publisher affiliation.
+Run the Windows launcher through Steam and Proton on Ubuntu. This independent community guide covers installation, getting into the world and playing in a window. Evidence comes from one Cycle 7 setup. Other builds need retesting.
 
-## Black screen after character selection?
-
-If you just want to play, try the **DX11 fallback** first. Save your existing Steam launch options, then replace them on the EVE Frontier shortcut with this line.
+**Black screen or looping audio after character selection?** Quit the game and launcher. Save the current Steam shortcut launch options, then replace the entire field with the [003 DX11 fallback](fixes/003-dx11-fallback/).
 
 ```text
 TRINITYPLATFORM=dx11 %command%
 ```
 
-This reached the world in an interactive Cycle 7 test. To undo it, restore your previous line. If you're troubleshooting sign-in or patching, neither renderer workaround has been tested for those problems.
+This reached the world on stock Proton Experimental. Keep the DX12 settings out of this line. If you are already playing successfully, leave your renderer alone.
 
-## Fix catalog
+## Setup guides
 
-| ID | Symptom | Tested setup | Evidence |
-| --- | --- | --- | --- |
-| [001 · DX12 world entry](fixes/001-dx12-world-entry/) | Black screen, audio loop, NVIDIA Xid 13 or 31 after character selection | Stillness 3797278 · RTX 5090 · driver 620.73.04 · Proton Experimental 27263902 | Experimental · two short runs on one host |
-| [002 · Managed launcher frame](fixes/002-launcher-frame/) | White edges or clipped title controls under Wine X11 | Launcher 1.13.1-c128-c9b722c · Proton Experimental 27263902 | Experimental · [launcher tests and DX11 character selection](fixes/002-launcher-frame/RESULTS.md) on Xvfb |
+1. [Install with native Steam and Proton](guides/install.md). Start with the Windows installer, then point the same shortcut at the installed launcher.
+2. [Keep your prefix across updates](guides/prefix.md). Check where Steam stores the installation and recover if you see a fresh setup prompt.
+3. [Add a GNOME application entry](guides/desktop.md). Optionally use your installed icon and shortcut for application search and dock grouping.
 
-**001 is version-specific.** It builds one shader locally from your installed game. No driver downgrade, patch to game files or download of someone else's shader is required. Read the [compatibility checks and rollback](fixes/001-dx12-world-entry/) before trying it. Keep your old launch options available when the client or Proton updates.
+## Compatibility fixes
+
+Choose by symptom. The numbers are stable references. **Apply one renderer choice at a time.**
+
+| ID | When to use it | Evidence and limits |
+| --- | --- | --- |
+| [003 · DX11 fallback](fixes/003-dx11-fallback/) | First choice for a new install or a hang after character selection | [Interactive world entry](fixes/003-dx11-fallback/RESULTS.md) on stock Proton Experimental. One shortcut setting. |
+| [001 · DX12 world entry](fixes/001-dx12-world-entry/) | You specifically need DX12 and match every compatibility check | [Two short stock Proton runs](fixes/001-dx12-world-entry/RESULTS.md) on Stillness 3797278, RTX 5090, NVIDIA 620.73.04. Requires a locally generated shader and matching launch options. |
+| [002 · Managed launcher frame](fixes/002-launcher-frame/) | The launcher has white edges or clipped controls under Wine X11 | [Private display tests](fixes/002-launcher-frame/RESULTS.md) with launcher 1.13.1-c128-c9b722c. Requires a separate developer build. |
+
+All three are experimental. The 002 runner reached DX11 character selection. World entry with 001 and 002 together remains unverified. The renderer fixes address a failure **after** character selection. For an installer loop, start with the prefix guide.
+
+## Experimental desktop improvements
+
+- [GNOME app identity](guides/desktop.md) covers the icon, Alt+Tab titles and grouping. Search and icon lookup passed locally. Live dock grouping still needs verification.
+- [Windowed gameplay](guides/windowed.md) covers native decorations, resizing, tiling and an open maximize issue. Test the game separately from the launcher.
 
 ## Help test
 
-[Report a result](https://github.com/tylerstraub/eve-frontier-linux/issues/new?template=test-result.yml) even if the build refused your setup. A clean refusal is useful evidence. Include the build, GPU, driver, runner, last stage reached and elapsed time. Keep game files, shader dumps, account details and raw logs private.
+[Report a result](https://github.com/tylerstraub/eve-frontier-linux/issues/new?template=test-result.yml) with the fix ID or guide, commit, client build, GPU, driver, runner and last stage reached. A failed compatibility check is useful evidence. Keep credentials, account details, local paths, raw logs, screenshots and game assets private.
 
-[Propose a new fix](CONTRIBUTING.md) · [Test history](fixes/001-dx12-world-entry/RESULTS.md) · [Changes](CHANGELOG.md)
+[Contributing](CONTRIBUTING.md) · [Changes and release history](CHANGELOG.md)

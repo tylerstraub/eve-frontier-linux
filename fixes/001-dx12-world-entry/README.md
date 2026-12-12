@@ -12,7 +12,7 @@
 | Proton Experimental | Steam build `27263902`, VKD3D-Proton `91320c71a02fcd8` |
 | Tools | Python 3.10+, MinGW-w64 C++ for x86-64, SPIRV-Tools v2026.1 |
 
-The script checks the client build, game shader, three Proton DLLs, translated module and generated result. **Check the GPU and driver yourself.** The script cannot verify which GPU the game will select. The module needs 40,400 bytes of shared memory per workgroup. A different GPU, Vulkan feature set or translation can be incompatible. For a mismatch, use [DX11](../../README.md) and report the versions. Do not bypass failed hashes.
+The script checks the client build, game shader, three Proton DLLs, translated module and generated result. **Check the GPU and driver yourself.** The script cannot verify which GPU the game will select. The module needs 40,400 bytes of shared memory per workgroup. A different GPU, Vulkan feature set or translation can be incompatible. For a mismatch, use [003 · DX11](../003-dx11-fallback/) and report the versions. Do not bypass failed hashes.
 
 A GPU hang may interrupt your desktop. Save work first. This is an unofficial graphics experiment. Check the game's rules before using third-party overrides. No long play session, physical ultrawide display or other hardware has been validated here.
 

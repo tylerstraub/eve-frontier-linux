@@ -2,9 +2,13 @@
 
 Start with a [test report](https://github.com/tylerstraub/eve-frontier-linux/issues/new?template=test-result.yml) or a [new symptom](https://github.com/tylerstraub/eve-frontier-linux/issues/new?template=new-symptom.md). A failure or refusal can narrow the affected versions. Never reproduce a GPU hang just to complete a form.
 
+## Guides and experiments
+
+Use `guides/` for installation, integration and observations awaiting a reproducible solution. Link each guide from the catalog, record the tested scope and include recovery for any changes. Use placeholders for machine-specific identifiers. A setting-only fix can have a stable ID. Document the exact setting as its source and test it without a running game. Keep related options that only work together under one ID.
+
 ## One directory per fix
 
-1. Pick the next unused three-digit ID and a short description, for example `fixes/002-launcher-scaling/`. Keep the ID even after retirement. Add its link and scope to the root catalog.
+1. Pick the next unused three-digit ID and a short description, for example `fixes/004-example-symptom/`. Keep the ID even after retirement. Add its link and scope to the root catalog.
 2. Give it a README with the symptom, tested versions, prerequisites, exact changes, success criteria, limitations, rollback and update triggers. Prefer per-game settings and a fresh output directory. Document every file written.
 3. Add a dated RESULTS.md with a baseline, controls, actual results and unknowns. Separate build success, launch, world entry, sustained play and independent replication. Identify virtual displays and synthetic input. A passing build alone proves no gameplay.
 4. Include source and repeatable tests. Reject incompatible inputs before writing output. Give tools an explicit target. Avoid global configuration edits, system driver changes and automatic downloads.

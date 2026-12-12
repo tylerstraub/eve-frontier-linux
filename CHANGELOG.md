@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Record DX11 character selection and a game-window restore issue under Openbox in [002 results](fixes/002-launcher-frame/RESULTS.md).
 - Add [002](fixes/002-launcher-frame/), an opt-in Wine source change for the managed X11 launcher frame. No packaged runner or change to 001.
 
 ## v0.1.0 · 2026-12-11

@@ -15,4 +15,12 @@ One Ubuntu 26.04.1 host with RTX 5090, driver 620.73.04, Proton Experimental 272
 
 The four complete runs used initial 1400×800, resize to 942×696, maximize to 1600×1000, restore to 942×696, resize to 1192×796, maximize and restore to 1192×796. Every capture had a full content extent and no pixels above 220 in all three RGB channels in the outer eight right columns or four bottom rows. The X client remained managed with no shape mask or extra frame. Both native maximize flags were present only at the two maximize steps. No new NVIDIA Xid was observed.
 
-These measurements cover launcher geometry on one host. GNOME Xwayland, fractional scaling, physical drag and pointer behavior, Steam UI selection, sign-in, patching, game launch and sustained play remain unverified with this runner. The control under Openbox reproduced clipping and redundant decoration. Equivalence to every desktop white-border report remains unconfirmed.
+These measurements cover launcher geometry on one host. GNOME Xwayland, fractional scaling, physical drag and pointer behavior, Steam UI selection, sign-in, patching and sustained play remain unverified with this runner. The control under Openbox reproduced clipping and redundant decoration. Equivalence to every desktop white-border report remains unconfirmed.
+
+## Game window follow-up on 2026-12-11
+
+On the same host, the 002 runner launched Stillness 3797278 in DX11 through an existing signed-in prefix. A synthetic XTEST Play click on a private 5120×2160 Xvfb display reached character selection. The runner was invoked directly outside the Steam UI.
+
+With Openbox managing the game window, the character screen stayed centered at 1600×1000 and 1920×1000. A maximize request left the client at 5120×2138 with its top left at (50, 80), extending past the display. Neither maximize flag persisted. Unmaximize did not restore the window. Explicitly restoring the original size and position returned a centered 1024×753 client.
+
+This is a game-window observation. The launcher passed its own maximize checks above. No stock-runner comparison established a cause for the game behavior. GNOME reproduction, world entry and DX12 with 001 and 002 together remain open.

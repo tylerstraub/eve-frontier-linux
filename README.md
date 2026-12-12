@@ -17,7 +17,7 @@ This reached the world in an interactive Cycle 7 test. To undo it, restore your 
 | ID | Symptom | Tested setup | Evidence |
 | --- | --- | --- | --- |
 | [001 · DX12 world entry](fixes/001-dx12-world-entry/) | Black screen, audio loop, NVIDIA Xid 13 or 31 after character selection | Stillness 3797278 · RTX 5090 · driver 620.73.04 · Proton Experimental 27263902 | Experimental · two short runs on one host |
-| [002 · Managed launcher frame](fixes/002-launcher-frame/) | White edges or clipped title controls under Wine X11 | Launcher 1.13.1-c128-c9b722c · Proton Experimental 27263902 | Experimental · private Xvfb tests |
+| [002 · Managed launcher frame](fixes/002-launcher-frame/) | White edges or clipped title controls under Wine X11 | Launcher 1.13.1-c128-c9b722c · Proton Experimental 27263902 | Experimental · [launcher tests and DX11 character selection](fixes/002-launcher-frame/RESULTS.md) on Xvfb |
 
 **001 is version-specific.** It builds one shader locally from your installed game. No driver downgrade, patch to game files or download of someone else's shader is required. Read the [compatibility checks and rollback](fixes/001-dx12-world-entry/) before trying it. Keep your old launch options available when the client or Proton updates.
 

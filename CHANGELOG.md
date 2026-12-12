@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Add [005](fixes/005-dlss/), an opt-in Proton runner builder for missing DLSS options. Supply the NVIDIA release files locally. No libraries are included.
+- Add [005](fixes/005-dlss/), an opt-in Proton runner builder for missing DLSS options. A player reported both features working on one system. Supply the NVIDIA release files locally. No libraries are included.
 - Add [004](fixes/004-gnome-game-frame/), an experimental opt-in Wine change for GNOME game decorations. The isolated probe passed and a player verified the expected frame on GNOME.
 - Organize the guide around [Steam setup](guides/install.md), [prefix continuity](guides/prefix.md), [GNOME integration](guides/desktop.md) and [windowed play](guides/windowed.md).
 - Assign [003](fixes/003-dx11-fallback/) to the existing DX11 launch option. Its behavior and rollback are unchanged. IDs 001 and 002 stay the same.

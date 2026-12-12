@@ -11,4 +11,10 @@ One Ubuntu 26.04 host, RTX 5090, NVIDIA 620.73.04, Stillness 3797278, launcher 1
 5. The builder's separate runner loaded both modules and retained Quality and On across restart. Switched both off and applied.
 6. Returned to the original runner. The baseline menu returned. All six game sessions quit from the menu. No kernel NVIDIA Xid appeared during the tests.
 
-The first two positive tests used a temporary Proton script pointing to the test directory. The packaged runner uses a path relative to its own script. The comparison changes file version, signer and lookup path. It establishes a workaround without isolating the exact cause. No generated-frame count, image quality comparison, FPS gain, sustained stability, physical desktop, world entry with both modules or second machine verified. Recheck on the next client build.
+The first two positive tests used a temporary Proton script pointing to the test directory. The packaged runner uses a path relative to its own script. The comparison changes file version, signer and lookup path. It establishes a workaround without isolating the exact cause. These virtual tests did not cover desktop play or world entry with both modules.
+
+## 2026-12-11 · Manual follow-up
+
+The player reported that all tested functions passed, including DLSS and Frame Generation. The Steam shortcut selected 005 on Stillness 3797278. The installed runner and module hashes matched, and the kernel recorded no NVIDIA Xid during the test window. Frame Generation was saved Off at closeout.
+
+This is a functional report from the same host. Generated-frame counts, FPS gains, latency, sustained stability and independent replication remain unverified. Retest on the next client build.

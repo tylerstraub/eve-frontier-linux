@@ -23,7 +23,7 @@ python3 fixes/005-dlss/build.py \
 
 The output is a full runner copy with a new Steam manifest, one changed assignment in `proton` and a private `frontier-ngx/` directory containing the two files and an `ngx-builtins` link. The link targets the driver directory inside Steam Runtime 4 and can appear broken outside it. The runner sets NVIDIA_WINE_DLL_DIR after detecting the host driver. It leaves signature checks, game files and system libraries intact. Use this runner only for Frontier.
 
-Start Steam. Under the shortcut's Properties → Compatibility, select **Frontier 005 DLSS (Proton 27263902)**. Keep launch options unchanged. At character selection press Esc, open Display & Graphics and try NVIDIA DLSS with Quality and Frame Generation Off first. Apply and reopen settings. Stop for flicker, hangs or GPU faults. The Frame Generation switch is experimental and actual frame generation remains unverified.
+Start Steam. Under the shortcut's Properties → Compatibility, select **Frontier 005 DLSS (Proton 27263902)**. Keep launch options unchanged. At character selection press Esc, open Display & Graphics and try NVIDIA DLSS with Quality and Frame Generation Off first. Apply and reopen settings. Stop for flicker, hangs or GPU faults. A player reported success with both features on one system. Generated frames and performance remain unmeasured.
 
 ## Rollback
 

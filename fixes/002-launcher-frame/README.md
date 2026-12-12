@@ -1,6 +1,18 @@
 # 002 · Managed launcher frame
 
-**Experimental developer build.** The Windows EVE Frontier launcher can show white strips along its right and bottom edges or lose the top of its controls under Wine X11. The launcher draws its own frame. Its embedded page intentionally stops 10 pixels short of two edges. Leave that layout alone.
+**Experimental developer build.** The Windows launcher draws its own frame. Its embedded page intentionally stops 10 pixels short of two edges. Leave that layout alone.
+
+## Does this fit your setup?
+
+**Applies when** — The Windows launcher itself clips its controls or shows white strips on the Wine X11 path. The patch targets a resizable top-level `EVE Frontier.exe` window of class `Chrome_WidgetWin_1` with specific window styles.
+
+**Compatibility checks** — The generator checks two Wine source files. The launcher version and window styles can change independently. The geometry comparison used Openbox and bspwm on Xvfb. GNOME and NVIDIA are not conditions in the window match.
+
+**Other setups** — For a classic Windows title bar on the game, check [004](../004-gnome-game-frame/). For Wine native Wayland, a different launcher window class or a source mismatch, skip this build.
+
+[Check your environment](../../guides/environment.md) · [Test record](RESULTS.md)
+
+## What changes
 
 This experiment makes Wine use the launcher client rectangle as the visible rectangle, asks X11 for no second frame and preserves the resize hint during maximize. The window manager retains control. No window mask, background watcher, launcher archive edit or registry override is needed.
 

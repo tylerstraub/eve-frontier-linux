@@ -1,13 +1,22 @@
 # 006 · Steam Input for EVE Frontier
 
-**Experimental, one Cycle 7 system.** Try this if Steam recognizes your controller but Frontier's Gamepad menu lists only Auto-detect, or a previous adapter lists a device without responding in flight. First enable Steam Input, choose a gamepad layout, connect the controller before launch and check **Esc → Gamepad → Enable Gamepad**. Skip this fix if native input works.
+**Experimental, one Cycle 7 system.** Connect the controller before launch. Enable Steam Input, choose a gamepad layout and check **Esc → Gamepad → Enable Gamepad** before trying this adapter.
 
-This source builds a small GameInput v3 adapter for the x64 client. It exposes one Steam virtual Xbox pad through Proton's XInput. It uses the filename the GameInput loader checks in the Windows system directory. This is an unofficial compatibility library. It can affect any program in that prefix. Use a dedicated Frontier prefix. No SDK, compiled DLL, game data or controller profile is distributed here.
+## Does this fit your setup?
 
-## Compatibility
+**Applies when** — The x64 Frontier client cannot use the controller even with Steam Input and Enable Gamepad on. The adapter only selects the first virtual Xbox pad identified as `28de:11ff` through XInput.
 
-- Tested on Stillness 3797278 with [005](../005-dlss/) based on Proton Experimental 27263902. Keep your working renderer and launch settings. Neither DLSS nor a shader change is part of this fix.
-- The adapter requires XInput 1.4 extended capabilities at ordinal 108 and the virtual pad ID `28de:11ff`. The physical receiver alone is insufficient. It selects the first matching slot. Other controllers and newer builds need testing.
+**Compatibility checks** — The builder verifies the SDK header. The install procedure checks Stillness 3797278. The physical flight test used runner 005 with DX12. The adapter itself uses neither DLSS nor GNOME. Stock Proton flight remains unverified.
+
+**Other setups** — If Steam cannot see the controller, resolve that first. A different virtual ID will not match. If flight works and only the rear grips or touchpads need assignments, use the [layout guide](../../guides/controller.md).
+
+[Check your environment](../../guides/environment.md) · [Test record](RESULTS.md)
+
+## Runtime limits
+
+The unofficial adapter uses the filename the GameInput v3 loader checks in the Windows system directory. It can affect any program in that prefix. Use a dedicated Frontier prefix. No SDK, compiled DLL, game data or controller profile is distributed here.
+
+- Proton must expose XInput 1.4 extended capabilities at ordinal 108. The physical receiver alone is insufficient. Other controllers and newer builds need testing.
 - The implementation covers the observed game path with startup enumeration and one reading subscriber. It assumes serialized registration and teardown. It does not implement general GameInput behavior, vibration or hotplug. Connect before Play and restart the game after a disconnect.
 - Check the [test record](RESULTS.md) before using this experimental build. Stop on a crash, unexpected input or an unfamiliar prefix. Retest after client, Proton, Steam Input or SDK changes.
 

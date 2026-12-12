@@ -2,6 +2,18 @@
 
 **Experimental developer build.** Try this if Windowed mode shows a classic Windows title bar under GNOME Xwayland. [Valve Wine at 9e1b158](https://github.com/ValveSoftware/wine/blob/9e1b158b072aa45e46e316b60cfac44dedeaed3b/dlls/winex11.drv/window.c#L533-L550) suppresses desktop decorations when it detects Mutter. A standalone title-bar preview misses that decision.
 
+## Does this fit your setup?
+
+**Applies when** — The game is windowed, the affected process is `exefile.exe` and Wine’s X11 driver detects Mutter. The observed setup was GNOME Wayland with Xwayland.
+
+**Compatibility checks** — The generator accepts the pinned stock or 002-modified X11 source. The runtime change only affects the Mutter branch. The manual appearance check used 002 and 004 together. A standalone 004 build remains unverified in game.
+
+**Other setups** — Skip this for other window managers where the Mutter check is false, native Wayland, borderless windows without a caption or maximize problems. For launcher clipping see [002](../002-launcher-frame/).
+
+[Check your environment](../../guides/environment.md) · [Test record](RESULTS.md)
+
+## What changes
+
 This opt-in change lets Wine use its ordinary decoration policy for captioned, non-child windows of `exefile.exe`. Wine still decides whether a window is eligible, and GNOME draws the frame. Scope the flag to a dedicated Frontier runner because other games can use the same executable name. The change leaves the launcher's own styling alone. It does not force a resolution, alter the compositor or fix maximize behavior.
 
 ## Build in isolation

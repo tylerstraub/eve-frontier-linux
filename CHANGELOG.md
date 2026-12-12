@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add a [setup checklist](guides/environment.md) and scope notes for 001–006. The catalog now distinguishes requirements from observations on the tested host. No runtime or builder changes.
 - Document an optional [hidden-by-default MangoHud profile](guides/windowed.md#optional-on-demand-mangohud) for the Frontier shortcut.
 - Add [006](fixes/006-steam-input/), an experimental GameInput v3 adapter for one Steam virtual pad, and an optional [Steam Controller layout](guides/controller.md). One player verified flight. Build locally with the pinned SDK header.
 - Add [005](fixes/005-dlss/), an opt-in Proton runner builder for missing DLSS options. A player reported both features working on one system. Supply the NVIDIA release files locally. No libraries are included.

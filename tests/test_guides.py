@@ -32,6 +32,16 @@ class GuideTests(unittest.TestCase):
                                  for h in headings]
                         self.assertIn(anchor, slugs)
 
+    def test_fix_scope_before_commands(self):
+        index = (ROOT / "README.md").read_text()
+        for fix in (ROOT / "fixes").iterdir():
+            with self.subTest(fix=fix.name):
+                intro = (fix / "README.md").read_text().split("```", 1)[0]
+                self.assertIn("## Does this fit your setup?", intro)
+                self.assertIn("(../../guides/environment.md)", intro)
+                self.assertIn("(RESULTS.md)", intro)
+                self.assertIn(f"(fixes/{fix.name}/RESULTS.md)", index)
+
     def test_dx11_line(self):
         for page in ("README.md", "fixes/003-dx11-fallback/README.md"):
             lines = re.findall(r"```text\n(.*?)\n```", (ROOT / page).read_text(), re.S)

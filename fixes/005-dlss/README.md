@@ -1,6 +1,16 @@
 # 005 · Missing NVIDIA DLSS options
 
-**Experimental.** If DX12 works but Display & Graphics → Upscaling offers only Off, FSR and XeSS on a supported RTX system, check the [tested configuration and limits](RESULTS.md). Keep your working DX12 settings, including [001](../001-dx12-world-entry/) if required. This does not fix a world-entry hang.
+**Experimental.** On the tested system, Display & Graphics → Upscaling offered only Off, FSR and XeSS. Keep your working DX12 settings, including [001](../001-dx12-world-entry/) if required.
+
+## Does this fit your setup?
+
+**Applies when** — World entry already works in DX12 on a DLSS-capable NVIDIA GPU and the DLSS option is missing. The tested configuration used an RTX 5090, driver 620.73.04 and Steam Runtime 4.
+
+**Compatibility checks** — The builder checks Stillness 3797278, the Proton script and manifest, and both bundled and replacement DLL pairs. It cannot determine hardware support for Frame Generation. The desktop frame changes in the tested runner are optional.
+
+**Other setups** — Skip this for AMD or Intel graphics, DX11, a world-entry hang or a failed file check. If DLSS already appears, keep your runner. Performance gains were never measured.
+
+[Check your environment](../../guides/environment.md) · [Test record](RESULTS.md)
 
 ## Build a separate runner
 

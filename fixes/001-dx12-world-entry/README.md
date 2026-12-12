@@ -2,6 +2,16 @@
 
 **Experimental, one machine.** The launcher and character screen work, then the screen goes black and audio may loop. The kernel reported an NVIDIA graphics memory fault. If you have another symptom, [report it separately](../../CONTRIBUTING.md).
 
+## Does this fit your setup?
+
+**Applies when** — You need DX12 after a world-entry hang and match the hardware, driver and software in the table below. The shader requires 40,400 bytes of workgroup memory. That capacity alone is insufficient.
+
+**Compatibility checks** — The builder verifies the game and shader inputs, graphics DLLs, translation and result. You must verify the active GPU and driver.
+
+**Other setups** — On a different GPU, driver, client build or failed hash check, use [003](../003-dx11-fallback/) for recovery. Leave working DX12 alone.
+
+[Check your environment](../../guides/environment.md) · [Test record](RESULTS.md)
+
 ## Check compatibility first
 
 | Component | Tested value |
@@ -12,7 +22,7 @@
 | Proton Experimental | Steam build `27263902`, VKD3D-Proton `91320c71a02fcd8` |
 | Tools | Python 3.10+, MinGW-w64 C++ for x86-64, SPIRV-Tools v2026.1 |
 
-The script checks the client build, game shader, three Proton DLLs, translated module and generated result. **Check the GPU and driver yourself.** The script cannot verify which GPU the game will select. The module needs 40,400 bytes of shared memory per workgroup. A different GPU, Vulkan feature set or translation can be incompatible. For a mismatch, use [003 · DX11](../003-dx11-fallback/) and report the versions. Do not bypass failed hashes.
+A different Vulkan feature set or translation can be incompatible. Do not bypass failed hashes.
 
 A GPU hang may interrupt your desktop. Save work first. This is an unofficial graphics experiment. Check the game's rules before using third-party overrides. No long play session, physical ultrawide display or other hardware has been validated here.
 

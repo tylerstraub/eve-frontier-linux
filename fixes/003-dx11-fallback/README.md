@@ -1,6 +1,16 @@
 # 003 · DX11 fallback
 
-**Experimental, one host.** Try this first if the launcher and character selection work but entering the world gives a black screen or looping audio. You can also use it on a new installation before testing DX12. No compilation, shader files or custom runner are required.
+**Experimental, one host.** Try this first if the launcher and character selection work but entering the world gives a black screen or looping audio. No compilation, shader files or custom runner are required.
+
+## Does this fit your setup?
+
+**Applies when** — You want a first world-entry baseline or recovery from a DX12 hang and can use DX11. This changes one Steam shortcut and has no GPU model or desktop check.
+
+**Compatibility checks** — The player-confirmed run used stock Proton Experimental 27263902, Stillness 3797278 and an RTX 5090. Other GPUs and Proton builds remain unverified. Confirm the game still honors the renderer request after updates.
+
+**Other setups** — If world entry already works, keep the current renderer. For a repeated installer, check the [prefix](../../guides/prefix.md). If you need DX12 and it hangs at world entry, review [001](../001-dx12-world-entry/).
+
+[Check your environment](../../guides/environment.md) · [Test record](RESULTS.md)
 
 ## Apply
 

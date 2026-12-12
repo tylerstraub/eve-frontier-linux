@@ -6,6 +6,10 @@ Start with a [test report](https://github.com/tylerstraub/eve-frontier-linux/iss
 
 Use `guides/` for installation, integration and observations awaiting a reproducible solution. Link each guide from the catalog, record the tested scope and include recovery for any changes. Use placeholders for machine-specific identifiers. A setting-only fix can have a stable ID. Document the exact setting as its source and test it without a running game. Keep related options that only work together under one ID.
 
+## Describe where the fix applies
+
+Put a “Does this fit your setup?” section before the first command in each fix README. Describe the symptom and affected component, what the code checks, what the player must check, and when to skip the fix. Separate the tested machine from actual prerequisites. Identify other changes present in a combined test. Link the [environment guide](guides/environment.md) and the local test record. Keep the catalog row consistent with those limits.
+
 ## One directory per fix
 
 1. Pick the next unused three-digit ID and a short description, for example `fixes/005-example-symptom/`. Keep the ID even after retirement. Add its link and scope to the root catalog.

@@ -26,8 +26,9 @@ Choose by symptom. The numbers are stable references. **Apply one renderer choic
 | [001 · DX12 world entry](fixes/001-dx12-world-entry/) | You specifically need DX12 and match every compatibility check | [Two short stock Proton runs](fixes/001-dx12-world-entry/RESULTS.md) on Stillness 3797278, RTX 5090, NVIDIA 620.73.04. Requires a locally generated shader and matching launch options. |
 | [002 · Managed launcher frame](fixes/002-launcher-frame/) | The launcher has white edges or clipped controls under Wine X11 | [Private display tests](fixes/002-launcher-frame/RESULTS.md) with launcher 1.13.1-c128-c9b722c. Requires a separate developer build. |
 | [004 · GNOME game frame](fixes/004-gnome-game-frame/) | Classic Windows title bar on the game under GNOME Xwayland | [Manual GNOME launch](fixes/004-gnome-game-frame/RESULTS.md) showed the expected game frame on one host. |
+| [005 · NVIDIA DLSS](fixes/005-dlss/) | Missing DLSS in the DX12 Upscaling menu | [Quality world test and Frame Generation menu check](fixes/005-dlss/RESULTS.md) with a separate runner. |
 
-All four are experimental. The 002 runner reached DX11 character selection and DX12 world entry with 001 configured. The manual run did not trace shader loading. The renderer fixes address a failure **after** character selection. For an installer loop, start with the prefix guide.
+All five are experimental. The 002 runner reached DX11 character selection and DX12 world entry with 001 configured. The manual run did not trace shader loading. The renderer fixes address a failure **after** character selection. For an installer loop, start with the prefix guide.
 
 ## Experimental desktop improvements
 

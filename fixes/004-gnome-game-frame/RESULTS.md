@@ -12,4 +12,10 @@ The 002 rebuild reproduced the previous win32u and winex11 libraries byte for by
 | 002 + 004 enabled, exefile.exe | 0x7a | 792×573 |
 | 002 + 004 enabled, identical program named other.exe | 0x0 | 800×600 |
 
-Only the matching probe requested desktop decorations. These measurements cover the Wine request and exclusion of the Win32 frame area. The offline 001 builder also reproduced the existing shader with this runner. Live GNOME appearance, game launch on 004, pointer behavior, maximize, gameplay and independent reproduction remain unverified. No game assets or runner binaries are distributed.
+Only the matching probe requested desktop decorations. These measurements cover the Wine request and exclusion of the Win32 frame area. The offline 001 builder also reproduced the existing shader with this runner. No game assets or runner binaries are distributed.
+
+## 2026-12-11 · Manual GNOME launch
+
+On the same host, the player reported that the game window looked as expected after switching from 002 to the combined 002 + 004 runner. The running game loaded the 004 X11 library and DX12 renderer with `EVE_FRONTIER_GNOME_FRAME=1`. The saved window size also changed before launch. Exact geometry was not measured.
+
+This checks appearance at launch. Resizing, pointer alignment, maximize and restore, sustained gameplay and independent reproduction remain open.

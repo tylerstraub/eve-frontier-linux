@@ -23,4 +23,8 @@ On the same host, the 002 runner launched Stillness 3797278 in DX11 through an e
 
 With Openbox managing the game window, the character screen stayed centered at 1600×1000 and 1920×1000. A maximize request left the client at 5120×2138 with its top left at (50, 80), extending past the display. Neither maximize flag persisted. Unmaximize did not restore the window. Explicitly restoring the original size and position returned a centered 1024×753 client.
 
-This is a game-window observation. The launcher passed its own maximize checks above. No stock-runner comparison established a cause for the game behavior. GNOME reproduction, world entry and DX12 with 001 and 002 together remain open.
+This is a game-window observation. The launcher passed its own maximize checks above. No stock-runner comparison established a cause for the game behavior. GNOME maximize behavior remains open.
+
+## 2026-12-11 · Manual DX12 follow-up
+
+A manual Steam launch with 001 configured reached the world on the 002 runner. The game process loaded the rebuilt Wine libraries and the DX12 renderer. Shader override loading was not traced on this run. The game showed a classic Windows title bar on GNOME, prompting [004](../004-gnome-game-frame/).

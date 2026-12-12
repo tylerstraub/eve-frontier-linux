@@ -1,6 +1,6 @@
 # Test the game in Windowed mode
 
-**Experimental.** Start with [a working game](install.md). The Windows launcher draws its own controls. The game window is a separate client named **EVE Frontier**. [Fix 002](../fixes/002-launcher-frame/) targets the launcher. No game-window patch is offered here.
+**Experimental.** Start with [a working game](install.md). The Windows launcher draws its own controls. The game window is a separate client named **EVE Frontier**. [Fix 002](../fixes/002-launcher-frame/) targets the launcher. For classic Windows decorations on GNOME, [004](../fixes/004-gnome-game-frame/) is an opt-in developer experiment. Check your preferred window size separately in the game settings.
 
 ## Check the desktop behavior
 
@@ -22,4 +22,4 @@ The [002 runner follow-up](../fixes/002-launcher-frame/RESULTS.md) used DX11, St
 | Openbox managing the game | The scene stayed centered at 1600×1000 and 1920×1000. |
 | Openbox maximize and restore | The window extended offscreen and lost its maximize flags. Explicitly returning it to 1024×753 restored centered content. |
 
-These were separate tests. Physical dragging, GNOME snapping, session persistence and in-world behavior remain open. If you reproduce a problem, [report the steps](https://github.com/tylerstraub/eve-frontier-linux/issues/new?template=test-result.yml) and whether the stock runner behaves the same. No global compositor changes are needed for these checks.
+These were separate tests. The standalone frame preview bypassed Wine’s Mutter-specific decoration check. A manual launch with 002 showed a classic Windows frame. Physical dragging, GNOME snapping, session persistence and in-world behavior remain open. If you reproduce a problem, [report the steps](https://github.com/tylerstraub/eve-frontier-linux/issues/new?template=test-result.yml) and whether the stock runner behaves the same. No global compositor changes are needed for these checks.

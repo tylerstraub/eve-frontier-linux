@@ -1,5 +1,9 @@
 # Changes
 
+## Unreleased
+
+- Add [002](fixes/002-launcher-frame/), an opt-in Wine source change for the managed X11 launcher frame. No packaged runner or change to 001.
+
 ## v0.1.0 · 2026-12-11
 
 - Introduce [001](fixes/001-dx12-world-entry/), an experimental local builder for DX12 world entry on Stillness 3797278 with Proton Experimental 27263902 and RTX 5090.

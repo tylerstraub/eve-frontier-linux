@@ -1,0 +1,18 @@
+# 002 test results
+
+## 2026-12-11 · Experimental
+
+One Ubuntu 26.04.1 host with RTX 5090, driver 620.73.04, Proton Experimental 27263902 and Windows launcher 1.13.1-c128-c9b722c. The tests used a copied launcher and disposable prefix on authenticated 1600×1000 Xvfb displays at 96 DPI. Openbox managed the main comparison. Window changes came from Win32 calls to the test launcher's window.
+
+| Test | Result |
+| --- | --- |
+| Rebuilt unmodified Wine geometry code under bspwm | 1400×800 Windows client appeared as 1400×770, clipping the controls. |
+| Client rectangle alone | Correct content size under bspwm. Openbox added a second frame. |
+| Client rectangle and no additional decorations | Openbox lost the resize hint during maximize and returned to a small window. |
+| Final build with flag absent | Openbox added 1/1/20/5 pixel frame extents around a 1400×770 X client. |
+| Final build with flag enabled | Three accelerated starts and one software start each passed seven states. |
+| Pointer check under bspwm | A synthetic XTEST hover highlighted the close button. No click. |
+
+The four complete runs used initial 1400×800, resize to 942×696, maximize to 1600×1000, restore to 942×696, resize to 1192×796, maximize and restore to 1192×796. Every capture had a full content extent and no pixels above 220 in all three RGB channels in the outer eight right columns or four bottom rows. The X client remained managed with no shape mask or extra frame. Both native maximize flags were present only at the two maximize steps. No new NVIDIA Xid was observed.
+
+These measurements cover launcher geometry on one host. GNOME Xwayland, fractional scaling, physical drag and pointer behavior, Steam UI selection, sign-in, patching, game launch and sustained play remain unverified with this runner. The control under Openbox reproduced clipping and redundant decoration. Equivalence to every desktop white-border report remains unconfirmed.

@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add a [launcher responsiveness check](fixes/002-launcher-frame/README.md#sluggish-launcher-input) alongside 002 based on one player report.
 - Adopt the [MIT License](LICENSE) for original code and documentation.
 - Record a Cycle 7 player report on window controls and sustained play. Distinguish GNOME results from the Openbox maximize issue.
 

@@ -12,6 +12,12 @@
 
 [Check your environment](../../guides/environment.md) · [Test record](RESULTS.md)
 
+## Sluggish launcher input
+
+If the launcher draws correctly but responds slowly to clicks, skip the Wine build. Note your current launcher settings, turn off **Hardware acceleration** and **High DPI support**, then quit and reopen the launcher. Compare the same controls and check that text remains readable. Restore your previous settings and reopen the launcher if responsiveness or scaling gets worse, or if you see no benefit.
+
+[One player reported an improvement](RESULTS.md#launcher-responsiveness) after changing both settings together. The frame patch below addresses clipping. This observation concerns only the launcher.
+
 ## What changes
 
 This experiment makes Wine use the launcher client rectangle as the visible rectangle, asks X11 for no second frame and preserves the resize hint during maximize. The window manager retains control. No window mask, background watcher, launcher archive edit or registry override is needed.

@@ -28,3 +28,9 @@ This is a game-window observation. The launcher passed its own maximize checks a
 ## 2026-12-11 · Manual DX12 follow-up
 
 A manual Steam launch with 001 configured reached the world on the 002 runner. The game process loaded the rebuilt Wine libraries and the DX12 renderer. Shader override loading was not traced on this run. The game showed a classic Windows title bar on GNOME, prompting [004](../004-gnome-game-frame/).
+
+## Launcher responsiveness
+
+On December 12, 2026, a Cycle 7 player on the same Ubuntu GNOME host using the combined [005 runner](../005-dlss/) reported that sluggish launcher input cleared up after disabling both hardware acceleration and High DPI support. Both settings were verified off in the saved launcher preferences. The scale factor remained 1.
+
+The player changed both settings together. No input latency was measured, and neither setting was tested separately for this symptom. The earlier accelerated and software tests measured window geometry. Whether this helps on stock Proton or other systems is unknown.

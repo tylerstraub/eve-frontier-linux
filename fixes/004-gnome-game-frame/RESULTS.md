@@ -18,4 +18,8 @@ Only the matching probe requested desktop decorations. These measurements cover 
 
 On the same host, the player reported that the game window looked as expected after switching from 002 to the combined 002 + 004 runner. The running game loaded the 004 X11 library and DX12 renderer with `EVE_FRONTIER_GNOME_FRAME=1`. The saved window size also changed before launch. Exact geometry was not measured.
 
-This checks appearance at launch. Resizing, pointer alignment, maximize and restore, sustained gameplay and independent reproduction remain open.
+This check covered appearance at launch.
+
+## 2026-12-12 · Cycle 7 follow-up
+
+The same player reported successful resizing, minimizing, restoring and sustained gameplay on the combined GNOME setup with runner 005. The report does not isolate the effect of 004. Exact maximize geometry, pointer alignment and independent reproduction remain unverified.

@@ -22,7 +22,7 @@ The [002 runner follow-up](../fixes/002-launcher-frame/RESULTS.md) used DX11, St
 | Openbox managing the game | The scene stayed centered at 1600×1000 and 1920×1000. |
 | Openbox maximize and restore | The window extended offscreen and lost its maximize flags. Explicitly returning it to 1024×753 restored centered content. |
 
-These were separate tests. The standalone frame preview bypassed Wine’s Mutter-specific decoration check. A manual launch with 002 showed a classic Windows frame. The player reported the expected appearance after enabling 004 on the same host. Physical dragging, GNOME snapping, session persistence and in-world behavior remain open. If you reproduce a problem, [report the steps](https://github.com/tylerstraub/eve-frontier-linux/issues/new?template=test-result.yml) and whether the stock runner behaves the same. No global compositor changes are needed for these checks.
+These were separate tests. The standalone frame preview bypassed Wine’s Mutter-specific decoration check. A manual launch with 002 showed a classic Windows frame. The player reported the expected appearance after enabling 004 on the same host. On December 12 the same player [confirmed resizing, minimizing, restoring and sustained play](../fixes/004-gnome-game-frame/RESULTS.md) on GNOME. GNOME snapping and exact geometry after relaunch remain unverified. If you reproduce a problem, [report the steps](https://github.com/tylerstraub/eve-frontier-linux/issues/new?template=test-result.yml) and whether the stock runner behaves the same. No global compositor changes are needed for these checks.
 
 ## Optional on-demand MangoHud
 

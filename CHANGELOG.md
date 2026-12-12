@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Adopt the [MIT License](LICENSE) for original code and documentation.
+- Record a Cycle 7 player report on window controls and sustained play. Distinguish GNOME results from the Openbox maximize issue.
+
 ## v0.2.0 · 2026-12-12
 
 - Add a [setup checklist](guides/environment.md) and scope notes for 001–006. The catalog now distinguishes requirements from observations on the tested host. No runtime or builder changes.

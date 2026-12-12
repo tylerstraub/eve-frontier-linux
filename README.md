@@ -37,7 +37,7 @@ Keep the DX12 override settings out of this line. If the display hangs or the dr
 ## Optional desktop and controller settings
 
 - [GNOME app identity](guides/desktop.md) covers the icon, Alt+Tab titles and grouping. Search and icon lookup passed locally. Live dock grouping still needs verification.
-- [Windowed gameplay](guides/windowed.md) covers native decorations, resizing, tiling, optional on-demand MangoHud and an open maximize issue. Test the game separately from the launcher.
+- [Windowed gameplay](guides/windowed.md) covers native decorations, resizing, tiling, optional on-demand MangoHud and an Openbox maximize issue. Test the game separately from the launcher.
 - [Steam Controller layout](guides/controller.md) covers touchpad mouse, circular scrolling and optional grip bindings.
 
 ## Help test
@@ -45,3 +45,7 @@ Keep the DX12 override settings out of this line. If the display hangs or the dr
 [Report a result](https://github.com/tylerstraub/eve-frontier-linux/issues/new?template=test-result.yml) with the fix ID or guide, commit, client build, GPU, driver, runner and last stage reached. A failed compatibility check is useful evidence. Keep credentials, account details, local paths, raw logs, screenshots and game assets private.
 
 [Contributing](CONTRIBUTING.md) · [Changes and release history](CHANGELOG.md)
+
+## License
+
+The [MIT License](LICENSE) covers this project's original code and documentation. Third-party material retains its own terms, including Wine source used by the patch tools. Check upstream licenses before distributing a modified runner.

@@ -35,6 +35,10 @@ Keep the DX12 override settings out of this line. If the display hangs or the dr
 2. [Keep your prefix across updates](guides/prefix.md). Check where Steam stores the installation and recover if you see a fresh setup prompt.
 3. [Add a GNOME application entry](guides/desktop.md). Optionally use your installed icon and shortcut for application search and dock grouping.
 
+## Community tools
+
+- [EF Helper and EF-Map](guides/ef-helper.md) covers the Store package, a same-prefix Proton launcher and recovery. One player verified the overlay, live location, routes and telemetry. The direct Steam procedure is experimental.
+
 ## Optional desktop and controller settings
 
 - [GNOME app identity](guides/desktop.md) covers the icon, Alt+Tab titles and grouping. Search and icon lookup passed locally. Live dock grouping still needs verification.

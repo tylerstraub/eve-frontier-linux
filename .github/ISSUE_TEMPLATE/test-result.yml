@@ -28,7 +28,7 @@ body:
     id: environment
     attributes:
       label: Which environment details differ from the documented test?
-      description: Include Steam package and active fixes. For graphics give the requested and verified renderer. For window issues give the affected window, desktop and X11, Xwayland or native Wayland. For input give Steam Input status and virtual pad vendor/product ID. Unknown is fine. Omit device serials.
+      description: Include Steam package and active fixes. For graphics give the requested and verified renderer. For window issues give the affected window, desktop and X11, Xwayland or native Wayland. For input give Steam Input status and virtual pad vendor/product ID. For audio give the output type, audio backend, toggle behavior and any audible change. Unknown is fine. Omit device serials.
   - type: dropdown
     id: outcome
     attributes:

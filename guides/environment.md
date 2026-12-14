@@ -7,11 +7,12 @@ Use the [symptom table](../README.md#compatibility-fixes) to choose a candidate.
 | Component | Recorded setup | Why it matters |
 | --- | --- | --- |
 | Host | Ubuntu 26.04.1 x86-64, native Steam, non-Steam shortcut | The installation paths and runner instructions assume this packaging. Other distributions and Steam packages have no independent result here. |
-| Game | Launcher `1.13.1-c128-c9b722c`, Stillness Cycle 7 `3797278` | Launcher and game update separately. 002 targets the launcher. 001 and 005 check the game build, and 006 documents an install check for it. |
+| Game | Launcher `1.13.1-c128-c9b722c`, Stillness Cycle 7 `3797278` | Launcher and game update separately. 002 targets the launcher. 001, 005 and 007 check the game build, and 006 documents an install check for it. |
 | Runtime | Proton Experimental Steam build `27263902` and local derivatives | The label “Experimental” can stay the same across updates. 002 and 004 depend on specific Valve Wine sources. 005 also depends on the Steam Runtime 4 layout. |
 | Renderer | RTX 5090, NVIDIA `620.73.04`, VKD3D-Proton `91320c71a02fcd8` for DX12 | The graphics stack matters directly for 001 and 005. The same hardware was present for the other tests. No comparison on AMD or Intel graphics was made. |
 | Desktop | GNOME Wayland with Xwayland for desktop play. Separate Xvfb tests included Openbox and bspwm. | Xwayland can run Wine's X11 windows in a Wayland session. The launcher and the game have different frame logic. |
 | Input | Steam Controller with Steam Input producing virtual Xbox pad `28de:11ff` | 006 selects this virtual identity through Proton. A paired physical controller alone does not establish that the adapter will find it. |
+| Audio | 48 kHz stereo headphones through a private PulseAudio sink | [007](../fixes/007-spatial-audio/) uses matching CachyOS Wine components and Steam Audio with the 005 graphics stack. Direct Steam playback needs testing. |
 
 ## Check only what you need
 

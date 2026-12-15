@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add an experimental [Ghost Protocol launcher and guide](guides/ghost-protocol.md) for Stillness 3847335. The unpaired companion ran under Proton in isolation. Live native Steam acceptance remains open.
+
 ## v0.3.0 · 2026-12-15
 
 Experimental source snapshot for Stillness Cycle 7 build `3797278`. The fixes have different prerequisites. Cycle 8 compatibility is unverified.

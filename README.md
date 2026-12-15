@@ -40,6 +40,8 @@ Keep the DX12 override settings out of this line. If the display hangs or the dr
 
 ## Community tools
 
+- [Ghost Protocol on Linux](guides/ghost-protocol.md) adds an experimental native Steam launcher for the Cycle 8 companion and local MCP clients. Start with the no-launch check.
+
 - [EF Helper and EF-Map](guides/ef-helper.md) covers the Store package, a same-prefix Proton launcher and recovery. One player verified the overlay, live location, routes and telemetry. The direct Steam procedure is experimental.
 
 ## Optional desktop and controller settings

@@ -2,6 +2,8 @@
 
 This independent guide covers the Windows client through Steam and Proton. Start with [installation](guides/install.md) or find your symptom below. **Keep a working setup unchanged.**
 
+**[v0.3.0](CHANGELOG.md)** is an experimental Cycle 7 snapshot. Check your build before applying a fix. Cycle 8 needs fresh testing.
+
 ## Compatibility fixes
 
 All seven fixes are experimental. The numbers are stable references. Choose only the rows that apply. The [test environment](guides/environment.md) was one Ubuntu 26.04.1 x86-64 machine with native Steam, Stillness Cycle 7 build `3797278`, Proton Experimental `27263902` or a derivative, RTX 5090 and NVIDIA `620.73.04`. Some tests used virtual displays. Each row links to the evidence for that particular fix.

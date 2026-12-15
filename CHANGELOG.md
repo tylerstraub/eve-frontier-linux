@@ -2,9 +2,13 @@
 
 ## Unreleased
 
+## v0.3.0 · 2026-12-15
+
+Experimental source snapshot for Stillness Cycle 7 build `3797278`. The fixes have different prerequisites. Cycle 8 compatibility is unverified.
+
 - Add experimental [007 spatial audio](fixes/007-spatial-audio/) for 005 users with a disabled headphone spatial audio setting. The new runner replaces Wine including the 002 and 004 window patches. Reselect the saved runner to roll back.
 
-- Add an experimental [EF Helper guide](guides/ef-helper.md) and an opt-in native Steam launcher with local package and process checks. No Windows binaries included.
+- Add an experimental [EF Helper guide](guides/ef-helper.md) and an opt-in native Steam launcher with local package and process checks. No Windows binaries included. To roll back, exit the tray, close the game and launch without the helper.
 
 - Add a [launcher responsiveness check](fixes/002-launcher-frame/README.md#sluggish-launcher-input) alongside 002 based on one player report.
 - Adopt the [MIT License](LICENSE) for original code and documentation.

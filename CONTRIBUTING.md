@@ -22,7 +22,13 @@ Put a “Does this fit your setup?” section before the first command in each f
 
 Use **experimental** for bounded local results, **confirmed** after a second independent setup reproduces the documented outcome, **needs retest** when a dependency changes, and **retired** after an upstream fix or incompatible update. Record who tested only with their consent. Keep the dated history and link the replacement when retiring a fix.
 
-Use a repository version tag for each reviewed snapshot. Record affected IDs, compatibility changes and rollback changes in CHANGELOG.md. Keep previous releases available. Never silently replace a tested hash to admit a new client build.
+## Versioned snapshots
+
+Use Semantic Versioning for the catalog and its tools. During 0.x development, increment the minor version for new fixes or breaking changes and the patch version for compatible corrections. Game builds and fix IDs are independent of release numbers.
+
+Keep changes under **Unreleased** until review. For each snapshot, date the changelog entry, run the source tests and verify CI and an anonymous checkout of the exact commit. Create an annotated `vMAJOR.MINOR.PATCH` tag on that commit. Publish a matching GitHub prerelease for experimental builds with no binary attachments. Verify that the remote tag resolves to the reviewed commit. Never move or reuse a published tag. Correct mistakes in a new version.
+
+Record affected IDs, compatibility changes and rollback changes in CHANGELOG.md. Keep previous releases available. Never silently replace a tested hash to admit a new client build.
 
 ## What stays private
 
